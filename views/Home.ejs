@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('includes/head.ejs') %>
+<body>
+    <%- include('includes/header.ejs') %>
+    <main>
+        <h2>Hello <%= name %>!</h2>
+        <% if(posts.length === 0){ %>
+            <h3>make a post, share your wonderful thoughts!</h3>
+        <% }else{%>
+            <h3>Here are your posts,</h3>
+            <% } %>
+        <ul>
+            <% posts.forEach(post =>{%>
+                <li><a href="/post/<%= post.id%>"><%= post.title %></a> on <%= new Date(post.createdDate).getDate() +1%>/<%= new Date(post.createdDate).getMonth()+1 %>/<%= new Date(post.createdDate).getFullYear() %></li>
+            <%}) %>
+        </ul>
+    </main>
+    <%- include('includes/footer.ejs') %>
+</body>
+</html>

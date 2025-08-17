@@ -1,0 +1,12 @@
+<header>
+        <a href="/"><h1>Adnan er joss jinish</h1></a>
+        <nav>
+            <a href="#">Burger</a>
+            <%if(user){%>
+            <a href="/create-post">Create Post</a>
+            <a href="/logout">Logout</a>
+            <%}else{%>
+            <a href="/login">Login</a>
+            <%}%>
+        </nav>
+    </header>

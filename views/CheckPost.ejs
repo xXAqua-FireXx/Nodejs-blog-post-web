@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('includes/head.ejs') %>
+<body>
+    <%- include('includes/header.ejs') %>
+    <main>
+        <h1><%= post.title %></h1>
+        <article>
+            <small>created by <%=post.username%> on <%= new Date(post.createdDate).getDate() +1%>/<%= new Date(post.createdDate).getMonth()+1 %>/<%= new Date(post.createdDate).getFullYear() %></small>
+            <br>
+            <p><%- filterUserHTML(post.content) %></p>
+        </article>
+    
+    <% if(sameUser){%>
+        <a href="/edit-post/<%= post.id %>" class="button">Edit</a>
+        <form style="display: inline;" action="/delete-post/<%= post.id %>" method="post">
+            <button style="background-color: #B3000C;color: white;border: none;">Delete</button>
+        </form>
+    <%}else{%>
+        <p>I can't delete it!</p>
+        <% } %>
+    </main>
+    <%- include('includes/footer.ejs') %>
+</body>
+</html>
